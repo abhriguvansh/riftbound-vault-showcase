@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Card Vault | Source showcase</title><link rel="stylesheet" href="./style.css"></head>
+<body><main><header><p class="eyebrow">COLLECTION TOOL · SOURCE SHOWCASE</p><h1>Card Vault</h1><p>Review a printing, add it to a sample collection, and see which cards your deck still needs.</p></header>
+<section aria-labelledby="scan-title"><h2 id="scan-title">Try scan matching</h2><label for="example">Sample</label><select id="example"><option value="plain">Regular card</option><option value="ambiguous">Unreadable signature marker</option><option value="signed">Readable signature marker</option><option value="promo">Readable promo badge</option></select>
+<label for="scan">Recognized text</label><textarea id="scan" rows="3" spellcheck="false"></textarea><label for="badge">Badge text (optional)</label><input id="badge" type="text" autocomplete="off">
+<button id="match" type="button">Find printing</button><p id="scan-status" role="status"></p><div id="choices" class="choices"></div></section>
+<div class="columns"><section><h2>Sample collection</h2><p id="collection-status" role="status"></p><ul id="collection"></ul></section><section><h2>Sample deck needs</h2><p>Copies are interchangeable across printings in this sample deck.</p><ul id="needs"></ul></section></div>
+<footer>Invented sample data. Nothing is uploaded or saved.</footer></main><script type="module" src="./demo.mjs"></script></body></html>
