@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {catalog,examples,cardRow} from './demo-data.mjs';
+import {catalog,examples,cardRow} from './examples/demo-data.mjs';
 import {matchCards} from './src/match.mjs';
 import {resolvePrintingVariant} from './src/live-match.mjs';
 import {applyScanQueue} from './src/model.mjs';

@@ -1,19 +1,24 @@
-# Riftbound Card Vault | Source showcase
+# Riftbound Card Vault
 
-A standalone, synthetic-data showcase of the collection and deck-building logic behind a personal trading-card vault. This is not a public instance of the Vault.
+Selected production source and engineering notes for a private trading-card collection app. The Vault tracks individual printings, organizes owned copies into folders, compares saved decks against inventory, and turns confirmed scans into collection updates.
 
-## Try it locally
+## How it’s built
 
-Run `python -m http.server 8000` from this directory and open `http://localhost:8000`. No account, database, camera permission, or API key is needed. Try a clean collector number, a missing signature marker, or a recognized promo badge. Choose a printing and add a copy to the disposable demo collection to see the deck's remaining needs change.
+- **Frontend:** vanilla JavaScript ES modules, HTML and CSS. The private app uses browser camera access and a local Tesseract/WASM worker; image recognition does not require uploading card photos.
+- **Backend:** a Cloudflare Worker packaged for ChatGPT Sites. A small Node build bundles the assets and shared domain logic into the Worker.
+- **Data:** Cloudflare D1 (SQLite). Collections, decklists, and shopping groups are separate, revisioned records. Scan receipts keep a retry from adding copies twice; database triggers capture activity with the corresponding write.
 
-`node --test test.mjs` runs the matcher and collection-isolation examples (Node.js 22+).
+Start with **[Architecture and design decisions](docs/architecture.md)**. Then read:
 
-## Included
+| What you want to understand | Where to look |
+| --- | --- |
+| OCR scoring and exact-printing review | [Matcher](src/match.mjs) · [Live decisions](src/live-match.mjs) · [Production camera controller](reference/production/scan.mjs) |
+| Collection quantities, folders, and scan batches | [Inventory model](src/model.mjs) |
+| Imports and deck vs. collection comparison | [Import parser](src/import-text.mjs) · [Deck logic](src/deck.mjs) |
+| Persistence, scan receipts, and activity history | [SQLite migrations](reference/schema/) |
+| Packaging the deployed app | [Production build script](reference/production/build.mjs) |
+| Tests for ambiguous printings and batch changes | [Test suite](test.mjs) |
 
-- OCR-text matching and conservative printing review (`src/match.mjs`, `src/live-match.mjs`).
-- Collection quantities, folders, imports, deck parsing, and ownership comparison (`src/model.mjs`, `src/import-text.mjs`, `src/deck.mjs`).
-- A small, in-memory demo with invented card names, artwork-free cards, and preset scan text.
+Run the tests with `node --test test.mjs` (Node.js 22+). An [optional, synthetic-data example](examples/) exercises the matcher and inventory logic without an account, camera, network calls, or persistence.
 
-The original app uses on-device OCR with an optional camera flow. This edition demonstrates the matching step using OCR text, not a camera or a live card feed. The original deployment, user inventory, buy lists, decks, backups, API credentials, price snapshots, card artwork, and repository history are not included. The demo does not contact external services or retain changes after reload.
-
-This is an unaffiliated code showcase, not an official Riot Games product. Riftbound belongs to its respective owners. See [Riot’s Riftbound developer policy](https://developer.riotgames.com/policies/riftbound) before integrating official card data or offering a product to players. No open-source license is granted for the original project code in this showcase.
+This is a source release for technical review, not a deployable clone of the private Vault. It omits real inventory, saved decks, artwork, live deployment settings and credentials. The production reference files use private-app routes and assets that are not packaged here. The original project code is not offered under an open-source license. This is not an official Riot Games product; see the [Riftbound developer policy](https://developer.riotgames.com/policies/riftbound) before integrating official assets.

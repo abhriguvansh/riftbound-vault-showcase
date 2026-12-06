@@ -1,6 +1,6 @@
-import {matchCards} from './src/match.mjs';
-import {resolvePrintingVariant} from './src/live-match.mjs';
-import {applyScanQueue,clean} from './src/model.mjs';
+import {matchCards} from '../src/match.mjs';
+import {resolvePrintingVariant} from '../src/live-match.mjs';
+import {applyScanQueue,clean} from '../src/model.mjs';
 import {catalog,examples,needs,cardRow} from './demo-data.mjs';
 const el=id=>document.getElementById(id);
 let rows=[clean({...cardRow(catalog.cards[0]),owned:1})];
