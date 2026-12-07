@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {createBrowseMemory,browseFieldIds} from './src/browse-state.mjs';
+const memory=createBrowseMemory(3), query={search:'ashe',buyColor:'Mind',sort:'buy-color'};
+memory.remember('wanted:',850,query);
+query.search='changed';
+memory.remember('owned:f:Vi Current',420,{search:'inferna'});
+memory.remember('decks:',180);
+assert.deepEqual(memory.read('wanted:'),{scrollY:850,fields:{search:'ashe',buyColor:'Mind',sort:'buy-color'}});
+assert.deepEqual(memory.read('owned:f:Vi Current'),{scrollY:420,fields:{search:'inferna'}});
+assert.deepEqual(memory.read('decks:'),{scrollY:180,fields:{}});
+assert.deepEqual(memory.read('decks:unvisited'),{scrollY:0,fields:{}});
+memory.read('wanted:').fields.search='do not mutate';
+assert.equal(memory.read('wanted:').fields.search,'ashe');
+memory.remember('decks:one',0);
+assert.deepEqual(memory.read('wanted:'),{scrollY:0,fields:{}});
+assert.ok(browseFieldIds(true).some(([name])=>name==='buyColor'));
+assert.ok(!browseFieldIds(false).some(([name])=>name==='buyColor'));
+console.log('PASS: distinct browsing positions, new destinations begin at top, input state preserved on return.');

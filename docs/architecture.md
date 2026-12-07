@@ -25,8 +25,8 @@ Start with [resolvePrintingVariant](../src/live-match.mjs) and the [production s
 ## Inventory is not a decklist
 
 - **Inventory** tracks owned quantities for exact printings, including finish. A folder records where owned copies are stored; unfiled copies are owned copies not allocated to a folder.
-- **Decks** record intended quantities. Unless strict printing is selected, deck coverage can count equivalent owned printings. One copy can cover a need in each deck viewed separately without becoming two owned copies or being in two folders. Assembly in a linked folder is a separate question from ownership anywhere in the collection.
-- **Shopping groups** organize missing-card lists without making ownership decisions. Adding copies to inventory and removing wanted quantities are distinct actions.
+- **Decks** record intended quantities. Unless strict printing is selected, deck coverage can count equivalent owned printings. The live Vault distinguishes Active deck reservations from Future plans: an unambiguous same-Legend Active deck can supply a Future variant in a forecast without moving cards. Different Active decks keep their reservations. Assembly in a linked folder is a separate question from ownership anywhere in the collection.
+- **Shopping groups** organize missing-card lists without making ownership decisions. The [Buy List design notes](buy-list.md) cover scoped browsing, full-list export, and removing a single wanted printing. Adding copies to inventory and removing wanted quantities are distinct actions.
 - **Imports** parse structured or pasted input against the catalog before presenting the user with a review. Folder-to-deck conversion seeds a decklist from stored quantities and leaves inventory unchanged.
 
 See [model.mjs](../src/model.mjs), [import-text.mjs](../src/import-text.mjs), and [deck.mjs](../src/deck.mjs).
