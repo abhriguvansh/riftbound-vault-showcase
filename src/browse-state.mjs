@@ -24,3 +24,41 @@ export const browseFieldIds=buying=>browseFilterFields.filter(([id])=>buying||!i
 export function browseScrollOptions({scrollY=0}={},reduceMotion=false){
  return {top:scrollY,left:0,behavior:scrollY===0&&!reduceMotion?'smooth':'instant'};
 }
+
+// Count the rows each alternative would show when it replaces its own
+// selection while the query and every other selection stay in effect.
+export function filterWithCounts(records, queryMatches, facets){
+ const counts=facets.map(({options})=>new Map(options.map(value=>[value,0])));
+ const matches=[];
+ for(const record of records){
+  if(!queryMatches(record))continue;
+  let miss=-1, multiple=false;
+  for(let i=0;i<facets.length;i++){
+   const {accepts,value}=facets[i];
+   if(accepts(record,value))continue;
+   if(miss!==-1){multiple=true;break;}
+   miss=i;
+  }
+  if(multiple)continue;
+  if(miss===-1)matches.push(record);
+  for(let i=0;i<facets.length;i++){
+   if(miss!==-1&&i!==miss)continue;
+   const {accepts,options}=facets[i], tally=counts[i];
+   for(const value of options)if(accepts(record,value))tally.set(value,tally.get(value)+1);
+  }
+ }
+ return {matches,counts};
+}
+
+export function selectFacet(field,accepts){
+ return {value:field.value,options:Array.from(field.options,option=>option.value),accepts};
+}
+export function labelOptionCounts(field,counts){
+ for(const option of field.options){
+  const base=option.dataset.baseLabel??option.textContent;
+  option.dataset.baseLabel=base;
+  const value=counts.get(option.value)??0;
+  const label=base+' ('+value.toLocaleString()+')';
+  if(option.textContent!==label)option.textContent=label;
+ }
+}

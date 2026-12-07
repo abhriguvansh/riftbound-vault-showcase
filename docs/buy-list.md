@@ -11,3 +11,7 @@ On mobile, search and Filters stay within reach above the Buy List. Active filte
 - Tests use synthetic state. This showcase includes selected source and notes, not the live card catalog, any user's list or filters, or the hosted app's configuration.
 
 Top-of-view navigation uses native smooth scrolling. Reduced-motion preferences and restored nonzero positions use immediate scrolling.
+
+## Filter counts
+
+Browse filters show the number of printings each option would display, keeping the search and all other selections fixed. Changing a folder or Buy List group from its filter dropdown keeps the current filters; sidebar navigation still restores saved per-view state. Counts include zero, do not sum physical copies, and never change the Buy List export. Deck filters count displayed card entries.
