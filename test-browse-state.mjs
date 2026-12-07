@@ -17,9 +17,10 @@ assert.ok(browseFieldIds(true).some(([name])=>name==='buyColor'));
 assert.ok(!browseFieldIds(false).some(([name])=>name==='buyColor'));
 console.log('PASS: distinct browsing positions, new destinations begin at top, input state preserved on return.');
 
-assert.deepEqual(browseScrollOptions(),{top:0,left:0,behavior:'smooth'});
-assert.deepEqual(browseScrollOptions({},true),{top:0,left:0,behavior:'instant'});
-assert.deepEqual(browseScrollOptions({scrollY:180}),{top:180,left:0,behavior:'instant'});
+assert.deepEqual(browseScrollOptions(memory.read('decks:unvisited')),{top:0,left:0,behavior:'smooth'});
+assert.deepEqual(browseScrollOptions(memory.read('decks:unvisited'),true),{top:0,left:0,behavior:'instant'});
+assert.deepEqual(browseScrollOptions(memory.read('decks:')),{top:180,left:0,behavior:'instant'});
+console.log('PASS: new destinations ease to the top; saved offsets and reduced motion are immediate.');
 
 const {filterWithCounts,selectFacet,labelOptionCounts}=await import('./src/browse-state.mjs');
 const sample=[
@@ -48,8 +49,14 @@ for(let i=0;i<fields.length;i++)for(const v of fields[i].options){
 const field={value:'Mind',options:[{value:'Mind',textContent:'Mind (Blue)',dataset:{}}]};
 assert.deepEqual(selectFacet(field,search).options,['Mind']);
 labelOptionCounts(field,new Map([['Mind',12]]));
-assert.equal(field.options[0].textContent,'Mind (Blue) (12)');
+assert.equal(field.options[0].textContent,'Mind (Blue) · 12');
 labelOptionCounts(field,new Map([['Mind',0]]));
-assert.equal(field.options[0].textContent,'Mind (Blue) (0)');
+assert.equal(field.options[0].textContent,'Mind (Blue) · 0');
 assert.equal(field.value,'Mind');
 console.log('PASS: replacing a facet predicts visible printings, retains other filters, and keeps zero counts and stable labels.');
+
+const all={value:'*',options:[{value:'*',textContent:'All folders',dataset:{}}]};
+labelOptionCounts(all,new Map([['*',35]]));
+assert.equal(all.options[0].textContent,'All · 35');
+assert.equal(all.options[0].dataset.baseLabel,'All folders');
+assert.equal(all.title,'All folders · 35 matching printings');

@@ -58,7 +58,9 @@ export function labelOptionCounts(field,counts){
   const base=option.dataset.baseLabel??option.textContent;
   option.dataset.baseLabel=base;
   const value=counts.get(option.value)??0;
-  const label=base+' ('+value.toLocaleString()+')';
+  const short=/^All /i.test(base)&&['','*'].includes(option.value)?'All':base;
+  const label=short+' · '+value.toLocaleString();
   if(option.textContent!==label)option.textContent=label;
+  if(option.value===field.value)field.title=base+' · '+value.toLocaleString()+' matching printings';
  }
 }

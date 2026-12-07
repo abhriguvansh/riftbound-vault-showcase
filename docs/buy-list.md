@@ -15,3 +15,5 @@ Top-of-view navigation uses native smooth scrolling. Reduced-motion preferences 
 ## Filter counts
 
 Browse filters show the number of printings each option would display, keeping the search and all other selections fixed. Changing a folder or Buy List group from its filter dropdown keeps the current filters; sidebar navigation still restores saved per-view state. Counts include zero, do not sum physical copies, and never change the Buy List export. Deck filters count displayed card entries.
+
+Filter labels use compact counts (for example, `All · 35`), while the desktop layout lets the controls wrap rather than squeeze their labels.
