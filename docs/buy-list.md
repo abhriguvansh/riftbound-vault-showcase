@@ -9,3 +9,5 @@ On mobile, search and Filters stay within reach above the Buy List. Active filte
 - TCGplayer Mass Entry can use the entire **All Wanted** list or one shopping group. Long lists fall back to copy-and-paste. Search and browsing filters never silently truncate the export.
 - A wanted printing is removed through its card details. The action clears its wanted quantity across shopping groups, not its ownership. A revision check prevents clearing against a stale confirmation. A returned database revision confirms the write without relying on trigger-inclusive counts.
 - Tests use synthetic state. This showcase includes selected source and notes, not the live card catalog, any user's list or filters, or the hosted app's configuration.
+
+Top-of-view navigation uses native smooth scrolling. Reduced-motion preferences and restored nonzero positions use immediate scrolling.

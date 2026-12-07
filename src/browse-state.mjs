@@ -18,3 +18,9 @@ export const browseFilterFields=[
  ['buyColor','Color',''],['buySet','Set',''],['buyRarity','Rarity','']
 ];
 export const browseFieldIds=buying=>browseFilterFields.filter(([id])=>buying||!id.startsWith('buy'));
+
+// Animate a reset to the top, but restore nonzero positions directly so
+// returning to a list does not replay a long journey through its cards.
+export function browseScrollOptions({scrollY=0}={},reduceMotion=false){
+ return {top:scrollY,left:0,behavior:scrollY===0&&!reduceMotion?'smooth':'instant'};
+}

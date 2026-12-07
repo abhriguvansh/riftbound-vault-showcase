@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {createBrowseMemory,browseFieldIds} from './src/browse-state.mjs';
+import {createBrowseMemory,browseFieldIds,browseScrollOptions} from './src/browse-state.mjs';
 const memory=createBrowseMemory(3), query={search:'ashe',buyColor:'Mind',sort:'buy-color'};
 memory.remember('wanted:',850,query);
 query.search='changed';
@@ -16,3 +16,7 @@ assert.deepEqual(memory.read('wanted:'),{scrollY:0,fields:{}});
 assert.ok(browseFieldIds(true).some(([name])=>name==='buyColor'));
 assert.ok(!browseFieldIds(false).some(([name])=>name==='buyColor'));
 console.log('PASS: distinct browsing positions, new destinations begin at top, input state preserved on return.');
+
+assert.deepEqual(browseScrollOptions(),{top:0,left:0,behavior:'smooth'});
+assert.deepEqual(browseScrollOptions({},true),{top:0,left:0,behavior:'instant'});
+assert.deepEqual(browseScrollOptions({scrollY:180}),{top:180,left:0,behavior:'instant'});
