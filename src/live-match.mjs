@@ -25,6 +25,17 @@ export function evaluateLive(results,catalog,last,{allowTitle=true}={}){
 
 export const scanPrintingKey=c=>c?[c[0],c[2],c[3]].join('|'):'';
 
+// OCR from one camera capture cannot auto-add a card. A second capture
+// must corroborate the same exact printing; alternate crops of one frame
+// are not a second observation. Wide fallback can see neighboring cards.
+export function confirmLiveCapture(previous,{key='',frame,credible=false,wide=false}){
+  if(wide||!key) return previous&&frame-previous.frame<=5?previous:null;
+  if(!credible) return previous?.key===key&&frame-previous.frame<=5?previous:null;
+  const same=previous?.key===key&&frame-previous.frame<=5;
+  return {key,frame,count:same?(previous.frame===frame?previous.count:previous.count+1):1};
+}
+
+
 const tokenFaces=new Set(['baron pit','bird','bomb','brush','buff','empowered','gold','mech','recruit','reflection','sand soldier','shadow clone','sprite','tentacle','xp tracker']);
 const tokenIndex=new WeakMap();
 const faces=c=>c[9]?.faces??c[0].replace(/ \(.*\)$/,'').split(' // ').map(scanNorm);
