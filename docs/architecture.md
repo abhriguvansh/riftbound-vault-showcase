@@ -46,3 +46,7 @@ See the [schema migrations](../reference/schema/). They are schema only, with no
 - **Shared domain logic:** avoids drift between browser previews and backend writes. Tests use synthetic cases and check uncertain variants, explicit marker evidence, and immutable batch updates.
 
 The published source is for technical review. The live infrastructure, production data and artwork are deliberately excluded.
+
+## Saved-deck action hierarchy
+
+The deck header keeps editing visible and groups secondary tools under Deck and Linked folder. Desktop navigation uses the sidebar; smaller layouts retain a deck picker. The deck summary offers Fill from Unfiled only when the allocation preview identifies eligible copies; the actual move still requires reviewing the server's preview and confirming it. A text export can be copied or downloaded without modifying a deck, folder, or inventory.
