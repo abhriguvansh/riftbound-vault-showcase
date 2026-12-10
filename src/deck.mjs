@@ -382,10 +382,11 @@ export function moveDeckSelections(cards,index,champion='',sideboard={}){
  });
 }
 const sectionOf=(card,index)=>card.section||(isRune(index.group(card))?'runes':'');
-export function formatDeckText(cards){
- const lines=c=>c.qty+' '+c.name+(c.set&&c.number?' · '+c.set+'-'+c.number:c.set?' · '+c.set:'')+(c.finish?' ['+c.finish+']':'');
+export function formatDeckText(cards,{portable=false}={}){
+ const labels=portable?{legend:'Legend',champion:'Champion',main:'MainDeck',battlefields:'Battlefields',runes:'Rune Pool',sideboard:'Sideboard',extra:'Extra Legends',tokens:'Tokens'}:deckSections;
+ const lines=c=>c.qty+' '+c.name+(portable?'':(c.set&&c.number?' · '+c.set+'-'+c.number:c.set?' · '+c.set:'')+(c.finish?' ['+c.finish+']':''));
  const text=cards.filter(c=>!c.section).map(lines);
- for(const [key,label] of Object.entries(deckSections)){
+ for(const [key,label] of Object.entries(labels)){
   const entries=cards.filter(c=>c.section===key);
   if(entries.length)text.push('',label+':',...entries.map(lines));
  }
