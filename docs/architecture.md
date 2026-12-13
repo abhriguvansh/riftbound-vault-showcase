@@ -50,3 +50,7 @@ The published source is for technical review. The live infrastructure, productio
 ## Saved-deck action hierarchy
 
 The deck header keeps editing visible and groups secondary tools under Deck and Linked folder. Desktop navigation uses the sidebar; smaller layouts retain a deck picker. The deck summary offers Fill from Unfiled only when the allocation preview identifies eligible copies; the actual move still requires reviewing the server's preview and confirming it. A text export can be copied or downloaded without modifying a deck, folder, or inventory.
+
+## Collector-code scanning
+
+The camera guide frames just the printed set and collector number. On-device OCR sends only that text to an exact catalog lookup, using the denominator and any printing suffix when present. No art or card-name recognition is used. The live scanner waits for two separate captures before queuing a unique printing; shared codes and possible missing suffixes go to review. Finish and inventory confirmation remain separate. Uploaded close-ups use the same lookup, while the full-card photo option first crops to the corner.
