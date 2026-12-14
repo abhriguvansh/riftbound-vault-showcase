@@ -55,4 +55,4 @@ The deck header keeps editing visible and groups secondary tools under Deck and 
 
 The camera guide frames just the printed set and collector number. On-device OCR sends only that text to an exact catalog lookup, using the denominator and any printing suffix when present. No art or card-name recognition is used. The live scanner waits for two separate captures before queuing a unique printing; shared codes and possible missing suffixes go to review. Finish and inventory confirmation remain separate. Uploaded close-ups use the same lookup, while the full-card photo option first crops to the corner.
 
-The footer reader can try a red-channel pass when rainbow foil glare washes out grayscale, and accepts OCR spacing before alternate-art suffixes without dropping the suffix. It does not infer finish from glare.
+The live scanner prioritizes a red-channel read when glare is detected and retries the same corner crop after a failed or ambiguous read. An explicitly read suffix can narrow the candidates only when it belongs to the same base code. Conflicting codes are rejected. Alternate reads of one frame never count as two captures, and glare is not evidence of finish.
